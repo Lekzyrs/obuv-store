@@ -1,0 +1,118 @@
+# Директории node_modules
+node_modules/
+client/node_modules/
+server/node_modules/
+
+
+
+
+
+# Файлы окружения
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+server/.env
+client/.env
+
+# IDE и редакторы
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+*.iml
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# Временные файлы
+tmp/
+temp/
+*.tmp
+*.temp
+*.cache
+
+# Файлы покрытия тестами
+coverage/
+.nyc_output/
+*.lcov
+
+# Docker файлы
+.docker/
+docker-compose.override.yml
+*.pid
+*.seed
+*.pid.lock
+
+# Архивы
+*.tar
+*.gz
+*.rar
+*.zip
+*.7z
+*.bak
+
+
+
+
+# Временные файлы сервера
+server/uploads/temp/
+server/uploads/*.tmp
+
+# Логи приложения
+logs/
+*.log
+server/logs/
+client/logs/
+
+# Файлы тестов
+test-results/
+*.test-results.xml
+junit.xml
+
+# Файлы отладки
+*.pdb
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Файлы SSL сертификатов
+*.pem
+*.key
+*.crt
+
+
+# Файлы npm
+.npm
+.eslintcache
+.stylelintcache
+.node_repl_history
+*.tgz
+
+
+
+
+# Файлы расширений
+.vs/
+.vscode-server/
+.history/
+
+
+
+# Файлы конфигурации линтеров
+.eslintignore
+.eslintrc.*
+.prettierignore
+.prettierrc.*
+.stylelintignore
+.stylelintrc.*
+.huskyrc.*
+.lintstagedrc.*
+

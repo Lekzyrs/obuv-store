@@ -1,0 +1,21 @@
+:root {
+  /* Основные цвета */
+  --primary-bg: #ffffff;
+  --secondary-bg: #7fff00;
+  --accent-color: #00fa9a;
+  --discount-highlight: #2e8b57;
+  --out-of-stock-bg: #e0f7fa;
+
+  /* Цвета текста */
+  --text-color: #000000;
+  --old-price-color: #ff0000;
+  --new-price-color: #000000;
+
+  /* Шрифты */
+  --font-family: "Times New Roman", Times, serif;
+
+  /* Размеры */
+  --header-height: 70px;
+  --container-width: 1200px;
+  --border-radius: 4px;
+}

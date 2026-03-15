@@ -1,0 +1,39 @@
+.order-list {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.order-list-error,
+.order-list-empty {
+  text-align: center;
+  padding: 60px;
+  background-color: #f9f9f9;
+  border-radius: var(--border-radius);
+  border: 1px dashed #ddd;
+}
+
+.order-list-error {
+  color: #f44336;
+}
+
+.order-list-empty {
+  color: #999;
+}
+
+.btn-retry {
+  margin-top: 20px;
+  padding: 10px 20px;
+  background-color: var(--accent-color);
+  border: none;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  font-family: var(--font-family);
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+
+.btn-retry:hover {
+  background-color: #00cc7a;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}

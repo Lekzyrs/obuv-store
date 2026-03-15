@@ -1,0 +1,135 @@
+.manager-orders-page {
+  min-height: 100vh;
+  background-color: var(--primary-bg);
+  font-family: var(--font-family);
+}
+
+.orders-header {
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.orders-header h1 {
+  font-size: 28px;
+  color: var(--text-color);
+}
+
+.orders-filter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.orders-filter label {
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.orders-filter select {
+  padding: 8px 15px;
+  border: 1px solid #ddd;
+  border-radius: var(--border-radius);
+  font-family: var(--font-family);
+  font-size: 14px;
+  background-color: white;
+  cursor: pointer;
+}
+
+.orders-filter select:focus {
+  outline: none;
+  border-color: var(--accent-color);
+}
+
+.orders-content {
+  max-width: 1200px;
+  margin: 0 auto 40px;
+  padding: 0 20px;
+}
+
+.orders-table {
+  border: 1px solid #ddd;
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  background-color: white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.orders-table-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr 2fr 1fr 1fr 1fr;
+  background-color: var(--secondary-bg);
+  padding: 15px;
+  font-weight: bold;
+  border-bottom: 2px solid #ddd;
+}
+
+.orders-table-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 2fr 1fr 1fr 1fr;
+  padding: 15px;
+  border-bottom: 1px solid #eee;
+  align-items: center;
+  transition: background-color 0.3s ease;
+}
+
+.orders-table-row:hover {
+  background-color: #f9f9f9;
+}
+
+.orders-table-row:last-child {
+  border-bottom: none;
+}
+
+.order-status {
+  padding: 5px 10px;
+  border-radius: 20px;
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+  display: inline-block;
+  text-align: center;
+  min-width: 100px;
+}
+
+.no-orders {
+  text-align: center;
+  padding: 60px;
+  background-color: #f9f9f9;
+  border-radius: var(--border-radius);
+  border: 1px dashed #ddd;
+}
+
+.no-orders p {
+  font-size: 18px;
+  color: #999;
+}
+
+@media (max-width: 768px) {
+  .orders-header {
+    flex-direction: column;
+    gap: 15px;
+    align-items: flex-start;
+  }
+
+  .orders-table-header,
+  .orders-table-row {
+    grid-template-columns: 1fr 1fr 2fr 1fr;
+    font-size: 14px;
+  }
+
+  .orders-table-header div:nth-child(5),
+  .orders-table-header div:nth-child(6),
+  .orders-table-row div:nth-child(5),
+  .orders-table-row div:nth-child(6) {
+    display: none;
+  }
+
+  .order-status {
+    min-width: 80px;
+    font-size: 11px;
+  }
+}

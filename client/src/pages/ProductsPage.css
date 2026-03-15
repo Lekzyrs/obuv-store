@@ -1,0 +1,23 @@
+.products-page {
+  min-height: 100vh;
+  background-color: var(--primary-bg);
+}
+
+.products-header {
+  background-color: var(--secondary-bg);
+  padding: 20px 0;
+  margin-bottom: 30px;
+}
+
+.products-header h2 {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 20px;
+  font-size: 28px;
+}
+
+.products-content {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 20px 40px;
+}

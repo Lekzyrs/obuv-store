@@ -1,0 +1,103 @@
+.header {
+  background-color: var(--secondary-bg);
+  height: var(--header-height);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 30px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.header-logo {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+}
+
+.header-title {
+  font-size: 24px;
+  font-weight: normal;
+  color: var(--text-color);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.user-name {
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.btn-logout,
+.btn-login {
+  padding: 8px 16px;
+  background-color: transparent;
+  border: 1px solid var(--text-color);
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  font-family: var(--font-family);
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+
+.btn-logout:hover,
+.btn-login:hover {
+  background-color: var(--accent-color);
+  border-color: var(--accent-color);
+}
+
+.header-nav {
+  display: flex;
+  gap: 10px;
+  margin: 0 20px;
+}
+
+.nav-btn {
+  padding: 8px 16px;
+  background-color: transparent;
+  border: 1px solid var(--text-color);
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  font-family: var(--font-family);
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.nav-btn:hover {
+  background-color: var(--accent-color);
+  border-color: var(--accent-color);
+}
+
+.admin-btn {
+  background-color: var(--accent-color);
+  border-color: var(--accent-color);
+  font-weight: bold;
+}
+
+.admin-btn:hover {
+  background-color: #00cc7a;
+}
+
+@media (max-width: 768px) {
+  .header {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 10px;
+  }
+
+  .header-nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    margin: 10px 0 0;
+  }
+}

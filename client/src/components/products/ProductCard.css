@@ -1,0 +1,165 @@
+.product-card {
+  display: flex;
+  padding: 20px;
+  margin: 15px 0;
+  border: 1px solid #ddd;
+  border-radius: var(--border-radius);
+  background-color: var(--primary-bg);
+  transition: box-shadow 0.3s ease;
+  font-family: var(--font-family);
+}
+
+.product-card:hover {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.product-image-container {
+  width: 150px;
+  height: 150px;
+  margin-right: 25px;
+  flex-shrink: 0;
+  border: 1px solid #eee;
+  border-radius: var(--border-radius);
+  overflow: hidden;
+}
+
+.product-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-info {
+  flex: 1;
+}
+
+.product-name {
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 15px;
+  color: var(--text-color);
+}
+
+.product-details {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.product-details p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.label {
+  font-weight: bold;
+  min-width: 150px;
+  display: inline-block;
+  color: #333;
+}
+
+/* Строка с ценой и скидкой */
+.product-price-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 5px 0;
+}
+
+.price-with-discount {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.old-price {
+  color: var(--old-price-color);
+  text-decoration: line-through;
+  font-size: 16px;
+}
+
+.new-price {
+  color: var(--new-price-color);
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.regular-price {
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.product-discount-label {
+  margin-left: auto;
+  color: #666;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+/* Строки с деталями */
+.product-details-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.product-unit,
+.product-stock {
+  color: #666;
+  font-size: 15px;
+}
+
+/* Подсветка для товаров с большой скидкой */
+.product-card[style*='background-color: #2E8B57'] .product-name,
+.product-card[style*='background-color: #2E8B57'] .label,
+.product-card[style*='background-color: #2E8B57'] .product-details-row,
+.product-card[style*='background-color: #2E8B57'] .product-discount-label {
+  color: white;
+}
+
+.product-card[style*='background-color: #2E8B57'] .old-price {
+  color: #ffcccc;
+}
+
+.product-card[style*='background-color: #2E8B57'] .new-price {
+  color: white;
+}
+
+.product-card[style*='background-color: #2E8B57'] .product-unit,
+.product-card[style*='background-color: #2E8B57'] .product-stock {
+  color: #f0f0f0;
+}
+
+/* Подсветка для товаров не в наличии */
+.product-card[style*='background-color: #e0f7fa'] .product-name {
+  color: #006064;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .product-card {
+    flex-direction: column;
+  }
+
+  .product-image-container {
+    width: 200px;
+    height: 200px;
+    margin: 0 auto 20px;
+  }
+
+  .label {
+    min-width: 120px;
+  }
+
+  .product-price-row {
+    flex-wrap: wrap;
+  }
+
+  .product-discount-label {
+    margin-left: 0;
+    width: 100%;
+    text-align: right;
+  }
+}
