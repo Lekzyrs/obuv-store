@@ -6,6 +6,28 @@ import orderService from '../services/order.service';
 import productService from '../services/product.service';
 import './OrderFormPage.css';
 
+const calculateTotal = items =>
+  items.reduce((sum, item) => {
+    const priceWithDiscount = item.price * (1 - (item.discount || 0) / 100);
+    return sum + priceWithDiscount * (item.quantity || 1);
+  }, 0);
+
+const findProductByArticle = (products, article) =>
+  products.find(p => p.article === article);
+
+const FormSelectField = ({ label, value, onChange, error, options, labelKey = 'name', placeholder, className = 'form-group' }) => (
+  <div className={className}>
+    <label>{label}</label>
+    <select value={value} onChange={onChange} className={error ? 'error' : ''}>
+      <option value="">{placeholder}</option>
+      {options.map(opt => (
+        <option key={opt._id} value={opt._id}>{opt[labelKey]}</option>
+      ))}
+    </select>
+    {error && <span className="error-message">{error}</span>}
+  </div>
+);
+
 const OrderFormPage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -213,10 +235,6 @@ const OrderFormPage = () => {
     loadData();
   }, [isEditMode, loadProducts, loadUsers, loadPickupPoints, loadOrder]);
 
-  const findProductByArticle = article => {
-    return products.find(p => p.article === article);
-  };
-
   const handleOrderArticleChange = e => {
     const value = e.target.value;
     setFormData(prev => ({ ...prev, order_article: value }));
@@ -228,7 +246,7 @@ const OrderFormPage = () => {
       const article = parts[i];
       const quantity = parseInt(parts[i + 1]) || 1;
 
-      const product = findProductByArticle(article);
+      const product = findProductByArticle(products, article);
       if (product) {
         items.push({
           product_id: product._id,
@@ -269,7 +287,7 @@ const OrderFormPage = () => {
     newItems[index][field] = value;
 
     if (field === 'article') {
-      const product = findProductByArticle(value);
+      const product = findProductByArticle(products, value);
       if (product) {
         newItems[index].product_id = product._id;
         newItems[index].product_name = product.name;
@@ -341,7 +359,7 @@ const OrderFormPage = () => {
         user_id: formData.user_id,
         pickup_code: formData.pickup_code || '',
         status: formData.status,
-        total_amount: calculateTotal(),
+        total_amount: calculateTotal(selectedItems),
         items: selectedItems.map(item => ({
           product_id: item.product_id,
           quantity: item.quantity,
@@ -408,28 +426,15 @@ const OrderFormPage = () => {
                 />
               </div>
 
-              <div className="form-group">
-                <label>Клиент *</label>
-                <select
-                  value={formData.user_id}
-                  onChange={e =>
-                    setFormData({ ...formData, user_id: e.target.value })
-                  }
-                  className={validationErrors.user_id ? 'error' : ''}
-                >
-                  <option value="">Выберите клиента</option>
-                  {users.map(user => (
-                    <option key={user._id} value={user._id}>
-                      {user.full_name}
-                    </option>
-                  ))}
-                </select>
-                {validationErrors.user_id && (
-                  <span className="error-message">
-                    {validationErrors.user_id}
-                  </span>
-                )}
-              </div>
+              <FormSelectField
+                label="Клиент *"
+                value={formData.user_id}
+                onChange={e => setFormData({ ...formData, user_id: e.target.value })}
+                error={validationErrors.user_id}
+                options={users}
+                labelKey="full_name"
+                placeholder="Выберите клиента"
+              />
 
               <div className="form-group">
                 <label>Статус заказа</label>
@@ -458,31 +463,16 @@ const OrderFormPage = () => {
                 />
               </div>
 
-              <div className="form-group full-width">
-                <label>Адрес пункта выдачи *</label>
-                <select
-                  value={formData.pickup_point_id}
-                  onChange={e =>
-                    setFormData({
-                      ...formData,
-                      pickup_point_id: e.target.value,
-                    })
-                  }
-                  className={validationErrors.pickup_point_id ? 'error' : ''}
-                >
-                  <option value="">Выберите адрес</option>
-                  {pickupPoints.map(point => (
-                    <option key={point._id} value={point._id}>
-                      {point.address}
-                    </option>
-                  ))}
-                </select>
-                {validationErrors.pickup_point_id && (
-                  <span className="error-message">
-                    {validationErrors.pickup_point_id}
-                  </span>
-                )}
-              </div>
+              <FormSelectField
+                label="Адрес пункта выдачи *"
+                value={formData.pickup_point_id}
+                onChange={e => setFormData({ ...formData, pickup_point_id: e.target.value })}
+                error={validationErrors.pickup_point_id}
+                options={pickupPoints}
+                labelKey="address"
+                placeholder="Выберите адрес"
+                className="form-group full-width"
+              />
 
               <div className="form-group">
                 <label>Дата заказа *</label>
@@ -610,7 +600,7 @@ const OrderFormPage = () => {
             <div className="order-total">
               <span>Итого:</span>
               <span className="total-amount">
-                {new Intl.NumberFormat('ru-RU').format(calculateTotal())} ₽
+                {new Intl.NumberFormat('ru-RU').format(calculateTotal(selectedItems))} ₽
               </span>
             </div>
           </div>

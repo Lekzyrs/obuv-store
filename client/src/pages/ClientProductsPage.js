@@ -6,11 +6,10 @@ import LoadingSpinner from "../components/common/LoadingSpinner";
 import ErrorMessage from "../components/common/ErrorMessage";
 import "./ProductsPage.css";
 
-const ClientProductsPage = () => {
+const ClientProductsPage = ({ title = "Каталог товаров" }) => {
   const { products, loading, error, updateFilters, reload } = useProducts();
 
   useEffect(() => {
-    console.log("ClientProductsPage загружает товары");
     updateFilters({});
   }, [updateFilters]);
 
@@ -29,7 +28,7 @@ const ClientProductsPage = () => {
     <div className="products-page">
       <Header />
       <div className="products-header">
-        <h2>Каталог товаров</h2>
+        <h2>{title}</h2>
       </div>
       <div className="products-content">
         {error && <ErrorMessage message={error} onRetry={reload} />}

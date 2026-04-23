@@ -12,18 +12,14 @@ const ProductCard = ({ product }) => {
   const isOutOfStock = product.stock_quantity === 0;
   const isHighDiscount = product.discount > 15;
 
-  const getCardStyle = () => {
-    if (isOutOfStock) {
-      return { backgroundColor: '#e0f7fa' };
-    }
-    if (isHighDiscount) {
-      return { backgroundColor: '#2E8B57' };
-    }
-    return {};
-  };
+  const cardClass = [
+    'product-card',
+    isOutOfStock ? 'product-card--out-of-stock' : '',
+    isHighDiscount ? 'product-card--high-discount' : '',
+  ].filter(Boolean).join(' ');
 
   return (
-    <div className="product-card" style={getCardStyle()}>
+    <div className={cardClass}>
       <div className="product-image-container">
         <img
           src={getProductImageUrl(product)}

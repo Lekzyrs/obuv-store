@@ -1,32 +1,38 @@
 .product-list {
-  max-width: var(--container-width);
-  margin: 0 auto;
-  padding: 20px;
+  display: flex;
+  flex-direction: column;
 }
 
 .product-list-loading,
-.product-list-error,
 .product-list-empty {
   text-align: center;
-  padding: 60px;
-  font-size: 18px;
+  padding: 64px 24px;
+  font-size: 15px;
+  color: var(--text-muted);
 }
 
 .product-list-error {
-  color: #f44336;
+  text-align: center;
+  padding: 64px 24px;
+  font-size: 15px;
+  color: var(--error-color);
 }
 
 .btn-retry {
-  margin-top: 20px;
-  padding: 10px 20px;
-  background-color: var(--accent-color);
+  display: inline-block;
+  margin-top: 16px;
+  padding: 9px 20px;
+  background-color: var(--error-color);
+  color: #fff;
   border: none;
   border-radius: var(--border-radius);
   cursor: pointer;
   font-family: var(--font-family);
-  font-size: 16px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: opacity 0.15s;
 }
 
 .btn-retry:hover {
-  opacity: 0.9;
+  opacity: 0.85;
 }

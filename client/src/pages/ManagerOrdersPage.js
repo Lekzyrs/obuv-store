@@ -3,6 +3,7 @@ import Header from '../components/common/Header';
 import LoadingSpinner from '../components/common/LoadingSpinner';
 import ErrorMessage from '../components/common/ErrorMessage';
 import orderService from '../services/order.service';
+import { getStatusColor, formatDate, formatPrice } from '../utils/formatters';
 import './ManagerOrdersPage.css';
 
 const ManagerOrdersPage = () => {
@@ -34,34 +35,6 @@ const ManagerOrdersPage = () => {
 
   const handleStatusChange = e => {
     setStatusFilter(e.target.value);
-  };
-
-  const getStatusColor = status => {
-    switch (status) {
-      case 'Новый':
-        return '#2196f3';
-      case 'В обработке':
-        return '#ff9800';
-      case 'Завершен':
-        return '#4caf50';
-      case 'Отменен':
-        return '#f44336';
-      default:
-        return '#999';
-    }
-  };
-
-  const formatDate = dateString => {
-    return new Date(dateString).toLocaleDateString('ru-RU');
-  };
-
-  const formatPrice = price => {
-    return new Intl.NumberFormat('ru-RU', {
-      style: 'currency',
-      currency: 'RUB',
-      minimumFractionDigits: 0,
-      maximumFractionDigits: 2,
-    }).format(price || 0);
   };
 
   if (loading && orders.length === 0) {

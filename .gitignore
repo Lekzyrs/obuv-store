@@ -115,4 +115,4 @@ junit.xml
 .stylelintrc.*
 .huskyrc.*
 .lintstagedrc.*
-
+.qlty

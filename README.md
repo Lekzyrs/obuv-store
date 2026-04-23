@@ -1,104 +1,107 @@
-## Диаграммы и Word документ находятся в папке docs
+# Obuv Store
 
+Интернет-магазин обуви (React + Express + MongoDB).
 
-## Установка и запуск
+---
 
-### Требования
-- Node.js (v14 или выше)
-- MongoDB (v4.4 или выше)
-- npm или yarn
+## Требования
 
-### 1. Клонирование репозитория
+- Node.js 18+ (LTS)
+- MongoDB (локально или в облаке)
+- npm
+
+---
+
+## Быстрый старт
+
+### 1. MongoDB
+
+Убедитесь, что MongoDB запущена на `mongodb://localhost:27017`.
+
+На macOS (Homebrew):
 
 ```bash
-git clone https://github.com/your-username/obuv-store.git
-cd obuv-store
-```
-
-### 2. Настройка базы данных
-
-#### Запуск MongoDB
-```bash
-# Для macOS (через Homebrew)
 brew services start mongodb-community
-
-# Для Linux
-sudo systemctl start mongod
 ```
 
-#### Создание базы данных и импорт данных
+---
 
-```bash
-cd database/mongodb
-mongosh < 01-create-db.js
-node database/import-scripts/import-all.js
+### 2. Настройка .env
 
-```
-
-### 3. Настройка backend
-
-```bash
-cd server
-npm install
-```
-
-Создайте файл `.env` в папке `server`:
+Создайте файл `server/.env`:
 
 ```env
-PORT=5001
+JWT_SECRET=your_jwt_secret
 MONGODB_URI=mongodb://localhost:27017/obuv_store
-JWT_SECRET=your-super-secret-key-here-change-this
-JWT_EXPIRES_IN=24h
-NODE_ENV=development
+PORT=5001
 ```
 
-Запуск сервера:
-
-```bash
-# Режим разработки
-npm run dev
-
-# Production режим
-npm start
-```
-
-### 4. Настройка frontend
-
-В новом терминале:
-
-```bash
-cd client
-npm install
-```
-
-Создайте файл `.env` в папке `client`:
+Опционально — `client/.env` (если нужен нестандартный URL API):
 
 ```env
-REACT_APP_API_URL=http://localhost:5001/api
-PORT=3000
+VITE_API_URL=http://localhost:5001/api
 ```
 
-Запуск клиента:
+---
+
+### 3. Установка зависимостей и запуск
+
+Из корня проекта:
 
 ```bash
-npm start
+npm run setup
 ```
 
-## Возможные проблемы и решения
+Установит зависимости сервера и клиента, затем запустит оба одновременно.
 
-### Ошибки валидации MongoDB
+Если зависимости уже установлены:
+
 ```bash
-# Отключите валидацию
-mongosh
-use obuv_store;
-db.runCommand({ collMod: "products", validator: {}, validationLevel: "off" });
-db.runCommand({ collMod: "orders", validator: {}, validationLevel: "off" });
-db.runCommand({ collMod: "order_items", validator: {}, validationLevel: "off" });
-db.runCommand({ collMod: "users", validator: {}, validationLevel: "off" });
-db.runCommand({ collMod: "roles", validator: {}, validationLevel: "off" });
-db.runCommand({ collMod: "categories", validator: {}, validationLevel: "off" });
-db.runCommand({ collMod: "suppliers", validator: {}, validationLevel: "off" });
-db.runCommand({ collMod: "manufacturers", validator: {}, validationLevel: "off" });
-db.runCommand({ collMod: "pickup_points", validator: {}, validationLevel: "off" });
+npm run dev
+```
+
+| Сервис   | Адрес                 |
+|----------|-----------------------|
+| Backend  | http://localhost:5001 |
+| Frontend | http://localhost:3000 |
+
+---
+
+## Остальные команды
+
+```bash
+npm run install:all   # только установить зависимости (server + client)
+```
+
+Команды внутри `server/` и `client/` доступны как прежде (`npm run dev`, `npm run build` и т.д.).
+
+---
+
+## Импорт тестовых данных
+
+```bash
+node database/import-scripts/import-all.js
+```
+
+> MongoDB должна быть запущена. В базе должны существовать коллекции `roles`, `suppliers`, `manufacturers`, `categories`.
+
+---
+
+## Структура проекта
 
 ```
+obuv-store/
+├── client/       — frontend (React + Vite)
+├── server/       — backend (Express + Mongoose)
+├── database/     — скрипты для наполнения БД
+└── package.json  — корневой, управляет запуском обеих частей
+```
+
+---
+
+## Отладка
+
+- Сервер не стартует — проверьте `JWT_SECRET` в `server/.env`.
+- Фронтенд не видит API — убедитесь, что backend запущен на порту `5001`.
+
+---

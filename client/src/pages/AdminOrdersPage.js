@@ -5,8 +5,8 @@ import OrderFilters from '../components/orders/OrderFilters';
 import AdminOrderCard from '../components/orders/AdminOrderCard';
 import ConfirmDialog from '../components/common/ConfirmDialog';
 import LoadingSpinner from '../components/common/LoadingSpinner';
-import ErrorMessage from '../components/common/ErrorMessage';
 import orderService from '../services/order.service';
+import AdminSidebarLayout from '../components/common/AdminSidebarLayout';
 import './AdminOrdersPage.css';
 
 const AdminOrdersPage = () => {
@@ -101,35 +101,27 @@ const AdminOrdersPage = () => {
         </button>
       </div>
 
-      <div className="admin-orders-layout">
-        <aside className="admin-orders-sidebar">
-          <OrderFilters filters={filters} onFilterChange={handleFilterChange} />
-        </aside>
-
-        <main className="admin-orders-content">
-          {error && <ErrorMessage message={error} onRetry={loadOrders} />}
-
-          {!error && orders.length === 0 && (
-            <div className="no-orders">
-              <p>Заказы не найдены</p>
-              <button onClick={handleAddOrder} className="btn-add">
-                Добавить первый заказ
-              </button>
-            </div>
-          )}
-
-          <div className="orders-list">
-            {orders.map(order => (
-              <AdminOrderCard
-                key={order._id}
-                order={order}
-                onEdit={handleEditOrder}
-                onDelete={handleDeleteClick}
-              />
-            ))}
+      <AdminSidebarLayout
+        layoutClass="admin-orders-layout"
+        sidebarClass="admin-orders-sidebar"
+        contentClass="admin-orders-content"
+        sidebar={<OrderFilters filters={filters} onFilterChange={handleFilterChange} />}
+        error={error}
+        onRetry={loadOrders}
+        isEmpty={orders.length === 0}
+        emptyContent={
+          <div className="no-orders">
+            <p>Заказы не найдены</p>
+            <button onClick={handleAddOrder} className="btn-add">Добавить первый заказ</button>
           </div>
-        </main>
-      </div>
+        }
+      >
+        <div className="orders-list">
+          {orders.map(order => (
+            <AdminOrderCard key={order._id} order={order} onEdit={handleEditOrder} onDelete={handleDeleteClick} />
+          ))}
+        </div>
+      </AdminSidebarLayout>
 
       <ConfirmDialog
         isOpen={deleteDialog.isOpen}

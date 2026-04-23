@@ -4,25 +4,25 @@
   align-items: center;
   justify-content: center;
   background-color: var(--primary-bg);
+  padding: 20px;
 }
 
 .login-container {
   width: 100%;
   max-width: 400px;
-  padding: 20px;
 }
 
 .login-box {
-  background-color: var(--primary-bg);
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  padding: 40px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  background-color: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  padding: 40px 36px;
+  box-shadow: var(--shadow-lg);
 }
 
 .login-logo {
-  width: 120px;
-  height: 120px;
+  width: 80px;
+  height: 80px;
   object-fit: contain;
   display: block;
   margin: 0 auto 20px;
@@ -30,50 +30,85 @@
 
 .login-title {
   text-align: center;
-  font-size: 24px;
-  margin-bottom: 30px;
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 28px;
   color: var(--text-color);
+  letter-spacing: -0.3px;
 }
 
 .login-error {
-  background-color: #ffebee;
-  border: 1px solid #f44336;
+  background-color: var(--error-bg);
+  border: 1px solid #f5c6c6;
   border-radius: var(--border-radius);
-  color: #f44336;
-  padding: 10px;
+  color: var(--error-color);
+  padding: 10px 14px;
   margin-bottom: 20px;
   text-align: center;
+  font-size: 14px;
 }
 
 .login-form {
-  margin-bottom: 20px;
+  margin-bottom: 0;
 }
 
 .form-group {
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 
 .form-group label {
   display: block;
-  margin-bottom: 5px;
-  font-weight: bold;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
 }
 
 .form-group input {
   width: 100%;
-  padding: 10px;
-  border: 1px solid #ddd;
+  padding: 10px 14px;
+  border: 1px solid var(--border-color);
   border-radius: var(--border-radius);
   font-family: var(--font-family);
-  font-size: 16px;
+  font-size: 15px;
+  color: var(--text-color);
+  background-color: var(--surface-alt);
+  transition: border-color 0.15s, box-shadow 0.15s;
+  outline: none;
 }
 
 .form-group input:focus {
-  outline: none;
   border-color: var(--accent-color);
+  background-color: #fff;
+  box-shadow: 0 0 0 3px rgba(46, 125, 82, 0.1);
 }
 
 .form-group input:disabled {
-  background-color: #f5f5f5;
+  background-color: var(--surface-alt);
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+.btn-block {
+  margin-top: 8px;
+  width: 100%;
+  padding: 11px;
+  background-color: var(--accent-color);
+  color: #fff;
+  border: none;
+  border-radius: var(--border-radius);
+  font-family: var(--font-family);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.btn-block:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+}
+
+.btn-block:disabled {
+  opacity: 0.55;
   cursor: not-allowed;
 }
