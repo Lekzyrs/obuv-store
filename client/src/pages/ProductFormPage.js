@@ -6,6 +6,43 @@ import productService from '../services/product.service';
 import { DEFAULT_IMAGE } from '../utils/constants';
 import './ProductFormPage.css';
 
+const SelectField = ({ id, label, value, options, error, onChange, required }) => (
+  <div className="form-group">
+    <label htmlFor={id}>{label}{required ? ' *' : ''}</label>
+    <select
+      id={id}
+      name={id}
+      value={value}
+      onChange={onChange}
+      className={error ? 'error' : ''}
+    >
+      <option value="">Выберите {label.toLowerCase()}</option>
+      {options.map(opt => (
+        <option key={opt._id} value={opt._id}>{opt.name}</option>
+      ))}
+    </select>
+    {error && <span className="error-message">{error}</span>}
+  </div>
+);
+
+const NumberField = ({ id, label, value, error, onChange, required, step, min, max }) => (
+  <div className="form-group">
+    <label htmlFor={id}>{label}{required ? ' *' : ''}</label>
+    <input
+      type="number"
+      id={id}
+      name={id}
+      value={value}
+      onChange={onChange}
+      className={error ? 'error' : ''}
+      step={step}
+      min={min}
+      max={max}
+    />
+    {error && <span className="error-message">{error}</span>}
+  </div>
+);
+
 const ProductFormPage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -289,72 +326,37 @@ const ProductFormPage = () => {
               </div>
 
               <div className="form-row">
-                <div className="form-group">
-                  <label htmlFor="category_id">Категория *</label>
-                  <select
-                    id="category_id"
-                    name="category_id"
-                    value={formData.category_id}
-                    onChange={handleInputChange}
-                    className={errors.category_id ? 'error' : ''}
-                  >
-                    <option value="">Выберите категорию</option>
-                    {categories.map(cat => (
-                      <option key={cat._id} value={cat._id}>
-                        {cat.name}
-                      </option>
-                    ))}
-                  </select>
-                  {errors.category_id && (
-                    <span className="error-message">{errors.category_id}</span>
-                  )}
-                </div>
+                <SelectField
+                  id="category_id"
+                  label="Категория"
+                  value={formData.category_id}
+                  options={categories}
+                  error={errors.category_id}
+                  onChange={handleInputChange}
+                  required
+                />
 
-                <div className="form-group">
-                  <label htmlFor="manufacturer_id">Производитель *</label>
-                  <select
-                    id="manufacturer_id"
-                    name="manufacturer_id"
-                    value={formData.manufacturer_id}
-                    onChange={handleInputChange}
-                    className={errors.manufacturer_id ? 'error' : ''}
-                  >
-                    <option value="">Выберите производителя</option>
-                    {manufacturers.map(man => (
-                      <option key={man._id} value={man._id}>
-                        {man.name}
-                      </option>
-                    ))}
-                  </select>
-                  {errors.manufacturer_id && (
-                    <span className="error-message">
-                      {errors.manufacturer_id}
-                    </span>
-                  )}
-                </div>
+                <SelectField
+                  id="manufacturer_id"
+                  label="Производитель"
+                  value={formData.manufacturer_id}
+                  options={manufacturers}
+                  error={errors.manufacturer_id}
+                  onChange={handleInputChange}
+                  required
+                />
               </div>
 
               <div className="form-row">
-                <div className="form-group">
-                  <label htmlFor="supplier_id">Поставщик *</label>
-                  <select
-                    id="supplier_id"
-                    name="supplier_id"
-                    value={formData.supplier_id}
-                    onChange={handleInputChange}
-                    className={errors.supplier_id ? 'error' : ''}
-                  >
-                    <option value="">Выберите поставщика</option>
-                    {suppliers.map(sup => (
-                      <option key={sup._id} value={sup._id}>
-                        {sup.name}
-                      </option>
-                    ))}
-                  </select>
-                  {errors.supplier_id && (
-                    <span className="error-message">{errors.supplier_id}</span>
-                  )}
-                </div>
+                <SelectField
+                  id="supplier_id"
+                  label="Поставщик"
+                  value={formData.supplier_id}
+                  options={suppliers}
+                  error={errors.supplier_id}
+                  onChange={handleInputChange}
+                  required
+                />
 
                 <div className="form-group">
                   <label htmlFor="unit">Единица измерения</label>
@@ -369,59 +371,36 @@ const ProductFormPage = () => {
               </div>
 
               <div className="form-row">
-                <div className="form-group">
-                  <label htmlFor="price">Цена *</label>
-                  <input
-                    type="number"
-                    id="price"
-                    name="price"
-                    step="0.01"
-                    min="0"
-                    value={formData.price}
-                    onChange={handleInputChange}
-                    className={errors.price ? 'error' : ''}
-                  />
-                  {errors.price && (
-                    <span className="error-message">{errors.price}</span>
-                  )}
-                </div>
-
-                <div className="form-group">
-                  <label htmlFor="stock_quantity">Количество *</label>
-                  <input
-                    type="number"
-                    id="stock_quantity"
-                    name="stock_quantity"
-                    min="0"
-                    step="1"
-                    value={formData.stock_quantity}
-                    onChange={handleInputChange}
-                    className={errors.stock_quantity ? 'error' : ''}
-                  />
-                  {errors.stock_quantity && (
-                    <span className="error-message">
-                      {errors.stock_quantity}
-                    </span>
-                  )}
-                </div>
-
-                <div className="form-group">
-                  <label htmlFor="discount">Скидка %</label>
-                  <input
-                    type="number"
-                    id="discount"
-                    name="discount"
-                    min="0"
-                    max="100"
-                    step="1"
-                    value={formData.discount}
-                    onChange={handleInputChange}
-                    className={errors.discount ? 'error' : ''}
-                  />
-                  {errors.discount && (
-                    <span className="error-message">{errors.discount}</span>
-                  )}
-                </div>
+                <NumberField
+                  id="price"
+                  label="Цена"
+                  value={formData.price}
+                  error={errors.price}
+                  onChange={handleInputChange}
+                  required
+                  step="0.01"
+                  min="0"
+                />
+                <NumberField
+                  id="stock_quantity"
+                  label="Количество"
+                  value={formData.stock_quantity}
+                  error={errors.stock_quantity}
+                  onChange={handleInputChange}
+                  required
+                  step="1"
+                  min="0"
+                />
+                <NumberField
+                  id="discount"
+                  label="Скидка %"
+                  value={formData.discount}
+                  error={errors.discount}
+                  onChange={handleInputChange}
+                  step="1"
+                  min="0"
+                  max="100"
+                />
               </div>
 
               <div className="form-group">

@@ -1,26 +1,62 @@
 .product-card {
   display: flex;
   padding: 20px;
-  margin: 15px 0;
-  border: 1px solid #ddd;
-  border-radius: var(--border-radius);
-  background-color: var(--primary-bg);
-  transition: box-shadow 0.3s ease;
-  font-family: var(--font-family);
+  background-color: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  margin-bottom: 10px;
+  transition: box-shadow 0.15s ease, border-color 0.15s ease;
 }
 
 .product-card:hover {
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-md);
+  border-color: #d0d0cc;
 }
 
+.product-card--out-of-stock {
+  background-color: var(--out-of-stock-bg);
+}
+
+.product-card--high-discount {
+  background-color: var(--discount-bg);
+  border-color: transparent;
+}
+
+.product-card--high-discount .product-name,
+.product-card--high-discount .label {
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.product-card--high-discount .product-details p,
+.product-card--high-discount .product-unit,
+.product-card--high-discount .product-stock,
+.product-card--high-discount .product-discount-label {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.product-card--high-discount .old-price {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.product-card--high-discount .new-price,
+.product-card--high-discount .regular-price {
+  color: #fff;
+}
+
+.product-card--out-of-stock .product-name {
+  color: var(--text-secondary);
+}
+
+/* Image */
 .product-image-container {
-  width: 150px;
-  height: 150px;
-  margin-right: 25px;
+  width: 120px;
+  height: 120px;
   flex-shrink: 0;
-  border: 1px solid #eee;
+  margin-right: 22px;
   border-radius: var(--border-radius);
   overflow: hidden;
+  background-color: var(--surface-alt);
+  border: 1px solid var(--border-color);
 }
 
 .product-image {
@@ -29,137 +65,108 @@
   object-fit: cover;
 }
 
+/* Info */
 .product-info {
   flex: 1;
+  min-width: 0;
 }
 
 .product-name {
-  font-size: 22px;
-  font-weight: bold;
-  margin-bottom: 15px;
+  font-size: 17px;
+  font-weight: 600;
   color: var(--text-color);
+  margin-bottom: 12px;
+  line-height: 1.4;
 }
 
 .product-details {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 6px;
 }
 
 .product-details p {
-  margin: 0;
-  font-size: 15px;
+  font-size: 14px;
+  color: var(--text-secondary);
   line-height: 1.5;
 }
 
 .label {
-  font-weight: bold;
-  min-width: 150px;
+  font-weight: 500;
+  color: var(--text-color);
+  min-width: 160px;
   display: inline-block;
-  color: #333;
 }
 
-/* Строка с ценой и скидкой */
+/* Price row */
 .product-price-row {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 10px;
-  margin: 5px 0;
+  gap: 8px;
+  margin: 4px 0;
 }
 
 .price-with-discount {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .old-price {
   color: var(--old-price-color);
   text-decoration: line-through;
-  font-size: 16px;
+  font-size: 14px;
 }
 
 .new-price {
   color: var(--new-price-color);
-  font-weight: bold;
-  font-size: 18px;
+  font-weight: 600;
+  font-size: 16px;
 }
 
 .regular-price {
-  font-weight: bold;
-  font-size: 18px;
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--text-color);
 }
 
 .product-discount-label {
   margin-left: auto;
-  color: #666;
-  font-size: 14px;
+  color: var(--text-muted);
+  font-size: 13px;
   white-space: nowrap;
 }
 
-/* Строки с деталями */
 .product-details-row {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .product-unit,
 .product-stock {
-  color: #666;
-  font-size: 15px;
+  color: var(--text-secondary);
+  font-size: 14px;
 }
 
-/* Подсветка для товаров с большой скидкой */
-.product-card[style*='background-color: #2E8B57'] .product-name,
-.product-card[style*='background-color: #2E8B57'] .label,
-.product-card[style*='background-color: #2E8B57'] .product-details-row,
-.product-card[style*='background-color: #2E8B57'] .product-discount-label {
-  color: white;
-}
-
-.product-card[style*='background-color: #2E8B57'] .old-price {
-  color: #ffcccc;
-}
-
-.product-card[style*='background-color: #2E8B57'] .new-price {
-  color: white;
-}
-
-.product-card[style*='background-color: #2E8B57'] .product-unit,
-.product-card[style*='background-color: #2E8B57'] .product-stock {
-  color: #f0f0f0;
-}
-
-/* Подсветка для товаров не в наличии */
-.product-card[style*='background-color: #e0f7fa'] .product-name {
-  color: #006064;
-}
-
-/* Адаптивность */
-@media (max-width: 768px) {
+@media (max-width: 640px) {
   .product-card {
     flex-direction: column;
   }
 
   .product-image-container {
-    width: 200px;
-    height: 200px;
-    margin: 0 auto 20px;
+    width: 100%;
+    height: 180px;
+    margin-right: 0;
+    margin-bottom: 16px;
   }
 
   .label {
     min-width: 120px;
   }
 
-  .product-price-row {
-    flex-wrap: wrap;
-  }
-
   .product-discount-label {
     margin-left: 0;
-    width: 100%;
-    text-align: right;
   }
 }

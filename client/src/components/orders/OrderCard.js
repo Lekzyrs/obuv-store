@@ -1,34 +1,8 @@
 import React from 'react';
+import { getStatusColor, formatDate, formatPrice } from '../../utils/formatters';
 import './OrderCard.css';
 
 const OrderCard = ({ order, onClick }) => {
-  const getStatusColor = status => {
-    switch (status) {
-      case 'Новый':
-        return '#2196f3';
-      case 'В обработке':
-        return '#ff9800';
-      case 'Завершен':
-        return '#4caf50';
-      case 'Отменен':
-        return '#f44336';
-      default:
-        return '#999';
-    }
-  };
-
-  const formatDate = dateString => {
-    return new Date(dateString).toLocaleDateString('ru-RU');
-  };
-
-  const formatPrice = price => {
-    return new Intl.NumberFormat('ru-RU', {
-      style: 'currency',
-      currency: 'RUB',
-      minimumFractionDigits: 0,
-    }).format(price || 0);
-  };
-
   return (
     <div className="order-card" onClick={() => onClick(order)}>
       <div className="order-header">

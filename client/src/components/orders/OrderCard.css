@@ -1,18 +1,17 @@
 .order-card {
-  background-color: white;
-  border: 1px solid #ddd;
-  border-radius: var(--border-radius);
-  padding: 15px;
-  margin-bottom: 15px;
+  background-color: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  padding: 16px 20px;
+  margin-bottom: 10px;
   cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  transition: box-shadow 0.15s ease, border-color 0.15s ease;
+  box-shadow: var(--shadow-sm);
 }
 
 .order-card:hover {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  transform: translateY(-2px);
-  border-color: var(--accent-color);
+  box-shadow: var(--shadow-md);
+  border-color: #d0d0cc;
 }
 
 .order-header {
@@ -21,27 +20,28 @@
   align-items: center;
   margin-bottom: 12px;
   padding-bottom: 10px;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid var(--border-color);
 }
 
 .order-number {
-  font-weight: bold;
-  font-size: 16px;
-  color: #333;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--text-color);
 }
 
 .order-status {
-  padding: 4px 12px;
+  padding: 3px 10px;
   border-radius: 20px;
-  color: white;
+  color: #fff;
   font-size: 12px;
-  font-weight: bold;
+  font-weight: 600;
+  letter-spacing: 0.2px;
 }
 
 .order-info {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 7px;
 }
 
 .order-info-row {
@@ -51,27 +51,27 @@
 }
 
 .info-label {
-  color: #666;
-  font-weight: normal;
+  color: var(--text-muted);
 }
 
 .order-amount {
-  font-weight: bold;
-  color: #2e8b57;
+  font-weight: 600;
+  color: var(--accent-color);
 }
 
 .pickup-code {
-  font-family: monospace;
-  font-size: 14px;
-  font-weight: bold;
-  color: #2196f3;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent-color);
+  letter-spacing: 0.5px;
 }
 
 .order-footer {
   margin-top: 12px;
   padding-top: 10px;
-  border-top: 1px solid #eee;
+  border-top: 1px solid var(--border-color);
   font-size: 12px;
-  color: #999;
+  color: var(--text-muted);
   text-align: right;
 }

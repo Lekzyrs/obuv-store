@@ -2,6 +2,25 @@ import React, { useState, useEffect, useRef } from "react";
 import productService from "../../services/product.service";
 import "./ProductFilters.css";
 
+const FilterSelect = ({ label, field, value, options, allLabel, loading, onChange }) => (
+  <div className="filter-group">
+    <label className="filter-label">{label}:</label>
+    <select
+      className="filter-select"
+      value={value}
+      onChange={(e) => onChange(field, e.target.value)}
+      disabled={loading}
+    >
+      <option value="all">{allLabel}</option>
+      {options.map((opt) => (
+        <option key={opt._id} value={opt._id}>
+          {opt.name}
+        </option>
+      ))}
+    </select>
+  </div>
+);
+
 const ProductFilters = ({ filters, onFilterChange }) => {
   const [suppliers, setSuppliers] = useState([]);
   const [categories, setCategories] = useState([]);
@@ -13,13 +32,18 @@ const ProductFilters = ({ filters, onFilterChange }) => {
   });
 
   const timeoutRef = useRef(null);
+  const isMountedRef = useRef(false);
 
   useEffect(() => {
     loadFilters();
   }, []);
 
-  // Debounce для применения фильтров
   useEffect(() => {
+    if (!isMountedRef.current) {
+      isMountedRef.current = true;
+      return;
+    }
+
     if (timeoutRef.current) {
       clearTimeout(timeoutRef.current);
     }
@@ -70,39 +94,25 @@ const ProductFilters = ({ filters, onFilterChange }) => {
     <div className="product-filters">
       <h3 className="filters-title">Фильтры</h3>
 
-      <div className="filter-group">
-        <label className="filter-label">Поставщик:</label>
-        <select
-          className="filter-select"
-          value={localFilters.supplier_id}
-          onChange={(e) => handleFilterChange("supplier_id", e.target.value)}
-          disabled={loading}
-        >
-          <option value="all">Все поставщики</option>
-          {suppliers.map((supplier) => (
-            <option key={supplier._id} value={supplier._id}>
-              {supplier.name}
-            </option>
-          ))}
-        </select>
-      </div>
+      <FilterSelect
+        label="Поставщик"
+        field="supplier_id"
+        value={localFilters.supplier_id}
+        options={suppliers}
+        allLabel="Все поставщики"
+        loading={loading}
+        onChange={handleFilterChange}
+      />
 
-      <div className="filter-group">
-        <label className="filter-label">Категория:</label>
-        <select
-          className="filter-select"
-          value={localFilters.category_id}
-          onChange={(e) => handleFilterChange("category_id", e.target.value)}
-          disabled={loading}
-        >
-          <option value="all">Все категории</option>
-          {categories.map((category) => (
-            <option key={category._id} value={category._id}>
-              {category.name}
-            </option>
-          ))}
-        </select>
-      </div>
+      <FilterSelect
+        label="Категория"
+        field="category_id"
+        value={localFilters.category_id}
+        options={categories}
+        allLabel="Все категории"
+        loading={loading}
+        onChange={handleFilterChange}
+      />
 
       <div className="filter-group">
         <label className="filter-label">Наличие:</label>

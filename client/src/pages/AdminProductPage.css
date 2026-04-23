@@ -5,7 +5,7 @@
 
 .admin-products-header {
   max-width: var(--container-width);
-  margin: 30px auto;
+  margin: 28px auto 20px;
   padding: 0 20px;
   display: flex;
   justify-content: space-between;
@@ -13,88 +13,65 @@
 }
 
 .admin-products-header h1 {
-  font-size: 28px;
+  font-size: 24px;
+  font-weight: 600;
   color: var(--text-color);
+  letter-spacing: -0.4px;
 }
 
 .btn-add {
-  padding: 12px 25px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 20px;
   background-color: var(--accent-color);
+  color: #fff;
   border: none;
   border-radius: var(--border-radius);
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
   font-family: var(--font-family);
-  transition: all 0.3s ease;
+  cursor: pointer;
+  transition: background-color 0.15s;
 }
 
 .btn-add:hover {
-  background-color: #00cc7a;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  background-color: var(--accent-hover);
 }
 
-.admin-products-toolbar {
-  max-width: var(--container-width);
-  margin: 20px auto;
-  padding: 0 20px;
-  display: flex;
-  gap: 20px;
-  align-items: center;
-}
-
-.toolbar-search {
-  flex: 2;
-}
-
-.toolbar-sort {
-  flex: 1;
-}
-
-.admin-products-layout {
+.admin-products-content-area {
   max-width: var(--container-width);
   margin: 0 auto 40px;
   padding: 0 20px;
-  display: grid;
-  grid-template-columns: 280px 1fr;
-  gap: 30px;
+  min-height: 400px;
 }
 
-.admin-products-sidebar {
-  position: sticky;
-  top: 20px;
-  height: fit-content;
-}
-
-.admin-products-content {
-  min-height: 500px;
+.products-list {
+  display: flex;
+  flex-direction: column;
 }
 
 .no-products {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 64px 24px;
+  background-color: var(--surface-color);
+  border: 1px dashed var(--border-color);
+  border-radius: var(--border-radius-lg);
   text-align: center;
-  padding: 60px;
-  background-color: #f9f9f9;
-  border-radius: var(--border-radius);
 }
 
 .no-products p {
-  font-size: 18px;
-  color: #999;
-  margin-bottom: 20px;
+  font-size: 16px;
+  color: var(--text-muted);
 }
 
-@media (max-width: 768px) {
-  .admin-products-toolbar {
+@media (max-width: 640px) {
+  .admin-products-header {
     flex-direction: column;
-  }
-
-  .admin-products-layout {
-    grid-template-columns: 1fr;
-  }
-
-  .admin-products-sidebar {
-    position: static;
-    margin-bottom: 20px;
+    align-items: flex-start;
+    gap: 12px;
   }
 }

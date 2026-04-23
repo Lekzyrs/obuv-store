@@ -1,99 +1,107 @@
 .admin-order-card {
-  background-color: white;
-  border: 1px solid #ddd;
-  border-radius: var(--border-radius);
-  padding: 20px;
-  margin-bottom: 20px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-  transition: box-shadow 0.3s ease;
+  background-color: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  padding: 20px 24px;
+  margin-bottom: 10px;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.15s ease, border-color 0.15s ease;
 }
 
 .admin-order-card:hover {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-md);
+  border-color: #d0d0cc;
 }
 
 .admin-order-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 20px;
-  padding-bottom: 15px;
-  border-bottom: 2px solid var(--accent-color);
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-color);
 }
 
 .order-main-info {
   display: flex;
   align-items: center;
-  gap: 15px;
+  gap: 12px;
 }
 
 .order-number {
-  font-weight: bold;
-  font-size: 18px;
-  color: #333;
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--text-color);
 }
 
 .order-status {
-  padding: 4px 12px;
+  padding: 3px 10px;
   border-radius: 20px;
-  color: white;
+  color: #fff;
   font-size: 12px;
-  font-weight: bold;
+  font-weight: 600;
+  letter-spacing: 0.2px;
 }
 
 .order-actions {
   display: flex;
-  gap: 10px;
+  gap: 8px;
 }
 
 .btn-edit,
 .btn-delete {
-  width: 36px;
-  height: 36px;
-  border: none;
+  width: 34px;
+  height: 34px;
+  border: 1px solid transparent;
   border-radius: var(--border-radius);
-  font-size: 18px;
+  font-size: 15px;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.3s ease;
+  transition: background-color 0.15s, border-color 0.15s;
+  line-height: 1;
 }
 
 .btn-edit {
-  background-color: var(--accent-color);
-  color: var(--text-color);
+  background-color: var(--accent-subtle);
+  color: var(--accent-color);
+  border-color: #c3e6d0;
 }
 
 .btn-edit:hover {
-  background-color: #00cc7a;
-  transform: translateY(-2px);
+  background-color: var(--accent-color);
+  color: #fff;
+  border-color: var(--accent-color);
 }
 
 .btn-delete {
-  background-color: #f44336;
-  color: white;
+  background-color: var(--error-bg);
+  color: var(--error-color);
+  border-color: #f5c6c6;
 }
 
 .btn-delete:hover {
-  background-color: #d32f2f;
-  transform: translateY(-2px);
+  background-color: var(--error-color);
+  color: #fff;
+  border-color: var(--error-color);
 }
 
+/* Content */
 .admin-order-content {
-  margin-top: 15px;
+  margin-top: 4px;
 }
 
 .order-info-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 15px;
+  gap: 14px;
 }
 
 .info-item {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 3px;
 }
 
 .info-item.full-width {
@@ -102,58 +110,59 @@
 
 .info-label {
   font-size: 11px;
-  color: #999;
+  color: var(--text-muted);
   text-transform: uppercase;
-  letter-spacing: 0.5px;
-  font-weight: bold;
+  letter-spacing: 0.6px;
+  font-weight: 600;
 }
 
 .info-value {
   font-size: 14px;
-  color: #333;
+  color: var(--text-color);
   line-height: 1.5;
   word-break: break-word;
 }
 
 .order-article {
-  font-family: monospace;
-  font-size: 13px;
-  color: #666;
-  background-color: #f5f5f5;
-  padding: 8px;
-  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-secondary);
+  background-color: var(--surface-alt);
+  padding: 6px 10px;
+  border-radius: var(--border-radius-sm);
+  border: 1px solid var(--border-color);
 }
 
 .pickup-address {
   font-size: 14px;
-  color: #2196f3;
-  background-color: #e3f2fd;
-  padding: 8px;
-  border-radius: 4px;
+  color: var(--accent-color);
+  background-color: var(--accent-subtle);
+  padding: 6px 10px;
+  border-radius: var(--border-radius-sm);
 }
 
 .pickup-code {
-  font-family: monospace;
-  font-size: 16px;
-  font-weight: bold;
-  color: #f44336;
-  background-color: #ffebee;
-  padding: 4px 8px;
-  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--error-color);
+  background-color: var(--error-bg);
+  padding: 4px 10px;
+  border-radius: var(--border-radius-sm);
   display: inline-block;
+  letter-spacing: 1px;
 }
 
 .status-badge {
-  padding: 4px 12px;
+  padding: 3px 10px;
   border-radius: 20px;
-  color: white;
+  color: #fff;
   font-size: 12px;
-  font-weight: bold;
+  font-weight: 600;
   display: inline-block;
 }
 
-/* Адаптивность */
-@media (max-width: 768px) {
+@media (max-width: 640px) {
   .order-info-grid {
     grid-template-columns: 1fr;
   }
@@ -164,8 +173,8 @@
 
   .admin-order-header {
     flex-direction: column;
-    gap: 15px;
     align-items: flex-start;
+    gap: 12px;
   }
 
   .order-main-info {
